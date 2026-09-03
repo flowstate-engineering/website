@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowstate Engineering — Aerospace &amp; Computational Engineering Consulting</title>
+<meta name="description" content="FlowState Engineering — aerospace technical consulting, HPC/GPU software development, scientific documentation and grant proposal support, from two hands-on PhDs in Computational Fluid Dynamics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #ffffff;
+    --ink: #14181c;
+    --ink-soft: #4a5259;
+    --line: #e7e9eb;
+    --accent: #1f5c4f;
+    --accent-soft: #eef4f2;
+    --max: 880px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3{
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Header */
+  header{
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .logo span{ color: var(--accent); }
+  nav a{
+    text-decoration: none;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-left: 28px;
+    transition: color .15s ease;
+  }
+  nav a:hover{ color: var(--ink); }
+
+  /* Hero */
+  .hero{
+    padding: 96px 0 80px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow{
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .hero h1{
+    font-size: 44px;
+    max-width: 700px;
+  }
+  .hero p.lede{
+    margin-top: 22px;
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+  .hero-actions{
+    margin-top: 34px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all .15s ease;
+  }
+  .btn-primary{
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-primary:hover{ background: var(--accent); }
+  .btn-ghost{
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .btn-ghost:hover{ border-color: var(--ink); }
+
+  /* Section shell */
+  section{
+    padding: 72px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-head{
+    margin-bottom: 44px;
+    max-width: 560px;
+  }
+  .section-head .eyebrow{ margin-bottom: 12px; }
+  .section-head h2{ font-size: 28px; }
+  .section-head p{
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+
+  /* About */
+  .about-grid{
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .about-grid p{ color: var(--ink-soft); font-size: 16.5px; }
+  .about-grid p + p{ margin-top: 16px; }
+  .stat-list{
+    display: grid;
+    gap: 22px;
+  }
+  .stat{
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+  }
+  .stat b{
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .stat span{
+    color: var(--ink-soft);
+    font-size: 14.5px;
+  }
+
+  /* Services */
+  .services-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .service{
+    background: var(--bg);
+    padding: 30px 28px;
+  }
+  .service h3{
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+  .service p{
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin: 0;
+  }
+  .service .num{
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* Engagement */
+  .engagement-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .engagement-item{
+    border-top: 2px solid var(--accent);
+    padding-top: 16px;
+  }
+  .engagement-item h3{
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .engagement-item p{
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    margin: 0;
+  }
+
+  /* Why */
+  .pillar-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .pillar{
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 26px 24px;
+  }
+  .pillar h3{
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  .pillar p{
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    margin: 0;
+  }
+
+  /* Team */
+  .team-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .person{
+    padding: 28px;
+    background: var(--accent-soft);
+    border-radius: 6px;
+  }
+  .person h3{
+    font-size: 19px;
+  }
+  .person h3 a{
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .15s ease;
+  }
+  .person h3 a:hover{
+    border-color: var(--accent);
+  }
+  .person .role{
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 6px;
+  }
+  .person p{
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-top: 14px;
+  }
+
+  /* Contact */
+  #contact{ border-bottom: none; }
+  .contact-grid{
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+  }
+  .contact-info p{
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  .contact-info p.free-call-note{
+    margin-top: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    font-size: 14.5px;
+  }
+  form{
+    display: grid;
+    gap: 14px;
+  }
+  label{
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  input, textarea{
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: #fff;
+  }
+  input:focus, textarea:focus{
+    outline: none;
+    border-color: var(--accent);
+  }
+  textarea{ resize: vertical; min-height: 110px; }
+  form .btn{
+    justify-self: start;
+    border: none;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .form-note{
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  footer{
+    padding: 32px 0 48px;
+  }
+  footer .wrap{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer p{
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    margin: 0;
+  }
+
+  @media (max-width: 760px){
+    .hero h1{ font-size: 32px; }
+    .about-grid, .team-grid, .contact-grid{
+      grid-template-columns: 1fr;
+    }
+    .services-grid{ grid-template-columns: 1fr; }
+    .engagement-grid{ grid-template-columns: 1fr; gap: 28px; }
+    .pillar-grid{ grid-template-columns: 1fr; gap: 20px; }
+    nav a{ margin-left: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">FlowState <span>Engineering</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#why">Why Us</a>
+      <a href="#services">Services</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Aerospace &amp; Computational Engineering Consulting</div>
+    <h1>Hands-on expertise, ready when you need it.</h1>
+    <p class="lede">We are an independent, responsive team, built for technical problems that need capable people, fast. Because in the age of AI, real expertise still matters most.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Book a free 30-min call</a>
+      <a href="#services" class="btn btn-ghost">See what we do</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:0;">
+        <div class="eyebrow">About us</div>
+        <h2>Young, capable, and hands-on.</h2>
+      </div>
+      <p style="margin-top:22px;">FlowState Consulting was founded by two aerospace engineers who went on to earn PhDs specializing in complementary corners of fluid mechanics. We've spent years running simulations, writing and optimizing scientific software, and communicating technical work to international audiences, reviewers, and colleagues.</p>
+      <p>We work directly, without layers of account managers — you talk to the people actually doing the work, and we move quickly.</p>
+    </div>
+    <div class="stat-list">
+      <div class="stat">
+        <b>Aerospace engineering background</b>
+        <span>Grounded in the fundamentals, not just the tooling</span>
+      </div>
+      <div class="stat">
+        <b>PhDs in computational fluid dynamics</b>
+        <span>Research-grade theoretical knowledge and simulation experience</span>
+      </div>
+      <div class="stat">
+        <b>Direct &amp; responsive</b>
+        <span>Small team, short turnaround, no middlemen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why FlowState</div>
+      <h2>What you get that AI can't provide.</h2>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <h3>Real expertise, not generated text</h3>
+        <p>AI can answer fast. Knowing if that answer is right takes real experience, the experience we have.</p>
+      </div>
+      <div class="pillar">
+        <h3>A network, not just credentials</h3>
+        <p>Strong academic and industry connections. We bring the network together with the know-how.</p>
+      </div>
+      <div class="pillar">
+        <h3>A human on the other end, not a chatbot</h3>
+        <p>A team with actual persons that listen, ask questions, and understand the nuance behind your problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we do</div>
+      <h2>Consulting across the technical stack.</h2>
+      <p>From the physics to the code to the pitch — every step demands attention and is easy to underestimate.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service">
+        <span class="num">01</span>
+        <h3>Aerospace &amp; technical consulting</h3>
+        <p>General aerospace engineering and CFD expertise — design reviews, second opinions, and problem-solving on technical content across a project's lifecycle.</p>
+      </div>
+      <div class="service">
+        <span class="num">02</span>
+        <h3>HPC, GPU &amp; software development</h3>
+        <p>High-performance and GPU-accelerated code, from prototyping to production — performance tuning, parallelization, and scientific software engineering.</p>
+      </div>
+      <div class="service">
+        <span class="num">03</span>
+        <h3>Scientific documentation &amp; grants</h3>
+        <p>Writing and reviewing grant proposals, technical reports, and scientific documentation that reads clearly and holds up under scrutiny.</p>
+      </div>
+      <div class="service">
+        <span class="num">04</span>
+        <h3>Presentation skills</h3>
+        <p>Coaching & support for technical presentations, from structuring the story to sharpening slides and communicating results with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="engagement">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How we work</div>
+      <h2>Three ways to bring us in.</h2>
+    </div>
+    <div class="engagement-grid">
+      <div class="engagement-item">
+        <h3>Fractional / embedded</h3>
+        <p>A few hours a week inside your team, providing technical support without a full-time hire.</p>
+      </div>
+      <div class="engagement-item">
+        <h3>Ad-hoc review</h3>
+        <p>A second pair of expert eyes on a design, a codebase, or a proposal before it goes out the door.</p>
+      </div>
+      <div class="engagement-item">
+        <h3>Project-based</h3>
+        <p>For a narrowly defined problem, we scope it, solve it and hand it off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Who we are</div>
+      <h2>The team.</h2>
+    </div>
+    <div class="team-grid">
+      <div class="person">
+        <h3><a href="https://jordicasacuberta.com/" target="_blank" rel="noopener noreferrer">Jordi Casacuberta, PhD</a></h3>
+        <p>Co-founder of FlowState Consulting. Specializes in the mathematical modeling of complex systems, stability theory and data-driven frameworks for effective instability control and laminar-to-turbulent transition prediction. Holds a patent for a passive wing-flow control device.</p>
+      </div>
+      <div class="person">
+        <h3><a href="https://lluislaguarda.com/" target="_blank" rel="noopener noreferrer">Luis Laguarda, PhD</a></h3>
+        <p>Co-founder of FlowState Consulting. Specializes in scientific programming (HPC, GPU-offloading, I/O optimization) and high-speed aerodynamics, spanning wall-bounded turbulence physics and modeling, shock-induced separation, and flow unsteadiness control via reinforcement learning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Let's talk about your project.</h2>
+      <p style="margin-top:16px;">Reach out and we'll try to have you on a video call within the hour. First 30 minutes are on us — no chit-chat, straight to the point.</p>
+      <!-- <p style="margin-top:16px;">Tell us what you're working on and what kind of help you need.</p>
+      <p class="free-call-note">Reach out and we'll have you on a video call within the hour. First 30 minutes are on us — no chit-chat, straight to the point.</p> -->
+    </div>
+    <div>
+      <!--
+        To make the contact form work:
+        1. create a free account at https://formspree.io
+        2. then create a new form and copy endpoint it gives (looks like https://formspree.io/f/xxxxabcd)
+        3. replace FORM_ID below with that ID
+      -->
+      <form action="https://formspree.io/f/FORM_ID" method="POST">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="_replyto" required>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <!-- <p class="form-note">We'll get back to you as soon as possible.</p> -->
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year"></span> Flowstate Engineering</p>
+    <p>Aerospace &amp; Computational Engineering Consulting</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
