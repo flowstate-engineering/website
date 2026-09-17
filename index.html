@@ -88,9 +88,12 @@
     font-weight: 600;
     margin-bottom: 18px;
   }
-  .hero h1{
+  .hero .hero-title{
     font-size: 44px;
     max-width: 700px;
+  }
+  .hero .eyebrow{
+    font-size: 14.0px;
   }
   .hero p.lede{
     margin-top: 22px;
@@ -379,7 +382,7 @@
   .badge-linkedin{ right: 16px; }
 
   @media (max-width: 760px){
-    .hero h1{ font-size: 32px; }
+    .hero .hero-title{ font-size: 32px; }
     .about-grid, .team-grid, .contact-grid{
       grid-template-columns: 1fr;
     }
@@ -407,9 +410,9 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Aerospace &amp; Computational Engineering Consulting</div>
-    <h1>Hands-on expertise, ready when you need it.</h1>
-    <p class="lede">We're two PhDs with a broad network and hands-on experience in aerospace and computational engineering. A responsive and resolute team, ready to move at the pace your problem demands.</p>
+    <h1 class="eyebrow">Aerospace &amp; Computational Engineering Consulting</h1>
+    <h2 class="hero-title">Hands-on expertise, ready when you need it.</h2>
+    <p class="lede">We are two PhDs with a broad network and hands-on experience in aerospace and computational engineering. A responsive and resolute team, ready to move at the pace your problem demands.</p>
     <p class="lede">Because in the age of AI, real expertise still matters most.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn btn-primary">Book a free call with us</a>
@@ -422,11 +425,11 @@
   <div class="wrap about-grid">
     <div>
       <div class="section-head" style="margin-bottom:0;">
-        <div class="eyebrow">About us</div>
+        <div class="eyebrow">About Flowstate</div>
         <h2>Young, capable, and hands-on.</h2>
       </div>
       <p style="margin-top:22px;">Flowstate Engineering was founded by two aerospace engineers who went on to earn PhDs specializing in complementary corners of fluid mechanics. We've spent years running simulations, writing and optimizing scientific software, and communicating technical work to international audiences, reviewers, and colleagues.</p>
-      <p>We work directly, without layers of account managers — you talk to the people actually doing the work, and we move quickly.</p>
+      <p>We work directly, without layers of account managers. You talk to the people actually doing the work, and we move quickly.</p>
     </div>
     <div class="stat-list">
       <div class="stat">
@@ -550,7 +553,7 @@
       </div>
       <div class="person">
         <h3><a href="https://lluislaguarda.com/" target="_blank" rel="noopener noreferrer">Luis Laguarda, PhD</a></h3>
-        <p>Co-founder of Flowstate Engineering. Specializes in scientific programming (HPC, GPU-offloading, I/O optimization) and high-speed aerodynamics, with a focus on turbulence physics, modeling and control via reinforcement learning.</p>
+        <p>Co-founder of Flowstate Engineering. Specializes in scientific programming (HPC, GPU-offloading, I/O optimization) and high-speed aerodynamics, with a focus on turbulence physics, modeling and control via deep reinforcement learning.</p>
         <img src="https://lluislaguarda.com/profile.jpg" alt="Luis Laguarda" class="person-photo">
         <a href="https://lluislaguarda.com" target="_blank" rel="noopener noreferrer" class="icon-badge badge-website" aria-label="Personal website">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -579,10 +582,9 @@
       <p class="free-call-note">Reach out and we'll have you on a video call within the hour. First 30 minutes are on us — no chit-chat, straight to the point.</p> -->
     </div>
    <div>
-   <form action="https://formsubmit.co/contact@flowstate-engineering.com" method="POST">
-      <input type="hidden" name="_subject" value="A client has reached out to Flowstate Engineering">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
+   <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="ba167f68-c871-4ea5-adcc-e5f8b40c8711">
+      <input type="hidden" name="subject" value="New message to Flowstate Engineering">
       <div>
          <label for="name">Name</label>
          <input type="text" id="name" name="name" required>
@@ -596,7 +598,7 @@
          <textarea id="message" name="message" required></textarea>
       </div>
       <button type="submit" class="btn btn-primary">Send message</button>
-      <p class="form-note">We'll get back to you as soon as possible.</p>
+      <!-- <p class="form-note">We'll get back to you as soon as possible.</p> -->
    </form>
    </div>
   </div>
