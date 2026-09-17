@@ -582,7 +582,7 @@
       <p class="free-call-note">Reach out and we'll have you on a video call within the hour. First 30 minutes are on us — no chit-chat, straight to the point.</p> -->
     </div>
    <div>
-   <form action="https://api.web3forms.com/submit" method="POST">
+   <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="ba167f68-c871-4ea5-adcc-e5f8b40c8711">
       <input type="hidden" name="subject" value="New message to Flowstate Engineering">
       <div>
@@ -597,8 +597,8 @@
          <label for="message">Message</label>
          <textarea id="message" name="message" required></textarea>
       </div>
-      <button type="submit" class="btn btn-primary">Send message</button>
-      <!-- <p class="form-note">We'll get back to you as soon as possible.</p> -->
+      <button type="submit" class="btn btn-primary" id="contact-submit">Send message</button>
+      <p class="form-note" id="contact-status">&nbsp;</p>
    </form>
    </div>
   </div>
@@ -613,6 +613,42 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<script>
+  const contactForm = document.getElementById('contact-form');
+  const statusEl = document.getElementById('contact-status');
+  const submitBtn = document.getElementById('contact-submit');
+
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    statusEl.style.color = '';
+    statusEl.textContent = 'Sending…';
+
+    fetch(contactForm.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(contactForm)
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        submitBtn.disabled = false;
+        if (data.success) {
+          contactForm.reset();
+          statusEl.style.color = 'var(--accent)';
+          statusEl.textContent = 'Your message has been sent. Thank you for contacting us.';
+        } else {
+          statusEl.style.color = '';
+          statusEl.textContent = "Something went wrong. Please try again, or email us directly at contact@flowstate-engineering.com.";
+        }
+      })
+      .catch(() => {
+        submitBtn.disabled = false;
+        statusEl.style.color = '';
+        statusEl.textContent = "Something went wrong. Please try again, or email us directly at contact@flowstate-engineering.com.";
+      });
+  });
 </script>
 
 </body>
