@@ -120,8 +120,8 @@
   .services .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
   .services .grid > div:first-child{grid-column:span 4}
   .services .list{grid-column:6 / span 7}
-  .service{border-top:1px solid rgba(251,250,247,0.2);padding:30px 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px}
-  .service .mono{color:var(--sand);padding-top:8px}
+  .service{border-top:1px solid rgba(251,250,247,0.2);padding:30px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px}
+  .service .mono{color:var(--sand);font-size:19px;letter-spacing:0.02em;padding-top:4px}
   .service h3{font-size:27px}
   .service p{color:#C9D1DB;line-height:1.6;margin-top:10px}
 
@@ -139,10 +139,12 @@
 
   /* Cases */
   .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:48px}
-  .case-col{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:24px;margin-bottom:28px}
-  .case{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .case-col{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;margin-bottom:28px}
+  .case{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:14px;margin-bottom:24px}
+  .case .mono{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .case .mono{color:var(--ink-mute)}
-  .case h3{font-size:23px;line-height:1.25}
+  .case h3{font-size:clamp(19px,1.75vw,23px);line-height:1.25}
+  @media (max-width:1200px){.case .mono{font-size:11px;letter-spacing:0.03em}.case{padding:28px}}
   .case p{color:var(--ink-soft);line-height:1.6;font-size:15px}
   .mode{border-top:2px solid var(--navy);padding:16px 4px 0}
   .mode h3{font-size:19px;margin-bottom:6px}
@@ -316,14 +318,14 @@
     <div class="case-col">
       <article class="case">
         <p class="mono">Drone manufacturer startup</p>
-        <h3>“Does our wing concept’s drag estimate hold up?”</h3>
+        <h3>“Does the drag estimate of our wing concept design hold up?”</h3>
         <p>We go through your simplified models with you, discuss the assumptions behind them, and show how they can be improved before you need to move to expensive simulations.</p>
       </article>
       <div class="mode"><h3>Ad-hoc review</h3><p>A second pair of expert eyes on a design, a simulation or a proposal before it goes out the door.</p></div>
     </div>
     <div class="case-col">
       <article class="case">
-        <p class="mono">Hydrogen-powered aircraft developer</p>
+        <p class="mono">Hydrogen aircraft developer</p>
         <h3>“We need more accurate heat-transfer estimates for our design.”</h3>
         <p>We run the simulations, deliver the heat-transfer results, and hand over setup templates so your team can run its own parametric studies when needed.</p>
       </article>
@@ -341,7 +343,7 @@
 </section>
 
 <!-- AI stance -->
-<section class="ai" aria-label="Our view on AI">
+<section id="ai" class="ai" aria-label="Our view on AI">
   <img class="bg" src="assets/flow-texture.jpg" alt="" loading="lazy">
   <div class="wrap">
     <div class="card">
@@ -427,6 +429,7 @@
     <div class="col">
       <span class="mono">Company</span>
       <a href="#approach">Approach</a>
+      <a href="#ai">Our view on AI</a>
       <a href="#team">Team</a>
       <a href="#contact">Contact</a>
     </div>
@@ -436,7 +439,7 @@
       <span>Rotterdam, the Netherlands</span>
       <!-- <span>KvK [NUMBER]</span> -->
     </div>
-    <p class="legal">© <span id="year">2026</span> Flowstate Engineering</p>
+    <p class="legal">© <span id="year">2026</span> Flowstate Engineering · <a href="privacy.html">Privacy statement</a></p>
   </div>
 </footer>
 
