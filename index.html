@@ -2,654 +2,479 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flowstate Engineering — Aerospace &amp; Computational Engineering Consulting</title>
-<meta name="description" content="Flowstate Engineering — aerospace technical consulting, HPC/GPU software development, scientific documentation and grant proposal support, from two hands-on PhDs in Computational Fluid Dynamics.">
+<title>Flowstate Engineering · CFD &amp; Aerothermodynamics Consulting, Rotterdam</title>
+<meta name="description" content="CFD and aerothermodynamics consulting for aerospace and energy teams. Two TU Delft PhDs help you verify early-phase estimates and build simulations you can trust. Rotterdam, the Netherlands.">
+<link rel="canonical" href="https://flowstate-engineering.com/">
+<meta name="theme-color" content="#0E1B2C">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flowstate Engineering · From first estimate to trusted simulation">
+<meta property="og:description" content="CFD and aerothermodynamics consulting for aerospace and energy teams, from two TU Delft PhDs in computational fluid dynamics.">
+<meta property="og:url" content="https://flowstate-engineering.com/">
+<meta property="og:image" content="https://flowstate-engineering.com/assets/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Flowstate Engineering",
+  "url": "https://flowstate-engineering.com/",
+  "logo": "https://flowstate-engineering.com/assets/logo.svg",
+  "image": "https://flowstate-engineering.com/assets/hero-poster.jpg",
+  "email": "contact@flowstate-engineering.com",
+  "description": "CFD and aerothermodynamics consulting for aerospace and energy teams.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL" },
+  "areaServed": "Europe",
+  "knowsAbout": ["Computational fluid dynamics", "CFD consulting", "Aerothermodynamics", "Turbulence modelling", "Laminar-turbulent transition", "High-performance computing"],
+  "founder": [
+    { "@type": "Person", "name": "Jordi Casacuberta", "url": "https://jordicasacuberta.com/" },
+    { "@type": "Person", "name": "Luis Laguarda", "url": "https://lluislaguarda.com/" }
+  ]
+}
+</script>
+
 <style>
   :root{
-    --bg: #ffffff;
-    --ink: #14181c;
-    --ink-soft: #4a5259;
-    --line: #e7e9eb;
-    --accent: #1f5c4f;
-    --accent-soft: #eef4f2;
-    --max: 880px;
+    --cream:#FBFAF7; --white:#FFFFFF; --navy:#0E1B2C; --ink-soft:#4A5566; --ink-mute:#6B7280;
+    --line:#E6E2DA; --coral:#D9481F; --coral-deep:#C1401A; --teal:#1F6F78; --sand:#F4A261;
+    --max:1280px; --pad:40px; --radius:24px;
   }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--navy);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;font-weight:500;letter-spacing:-0.02em;line-height:1.08;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img,video{display:block;max-width:100%}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.05em;text-transform:uppercase}
+  .muted{color:var(--ink-soft)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:var(--cream);padding:10px 16px;border-radius:8px;z-index:20}
+  .skip:focus{left:8px}
 
-  *{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1, h2, h3{
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    margin: 0;
-  }
-
-  a{ color: inherit; }
-
-  .wrap{
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 28px;
-  }
+  /* Buttons */
+  .btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:500;font-size:16px;border:1px solid transparent;transition:background .15s ease,color .15s ease,border-color .15s ease;cursor:pointer;font-family:inherit}
+  .btn-dark{background:var(--navy);color:var(--cream)}
+  .btn-dark:hover{background:var(--teal)}
+  .btn-line{border-color:var(--navy);color:var(--navy)}
+  .btn-line:hover{background:var(--navy);color:var(--cream)}
 
   /* Header */
-  header{
-    padding: 28px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  header .wrap{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .logo{
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 18px;
-    letter-spacing: -0.01em;
-  }
-  .logo span{ color: var(--accent); }
-  nav a{
-    text-decoration: none;
-    font-size: 15px;
-    color: var(--ink-soft);
-    margin-left: 28px;
-    transition: color .15s ease;
-  }
-  nav a:hover{ color: var(--ink); }
+  header{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:42px;height:42px}
+  .brand span{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:17px;line-height:1.1;letter-spacing:-0.01em}
+  .brand small{display:block;color:var(--ink-soft);font-size:17px;font-weight:400}
+  .links{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+  .links a:not(.btn):hover{color:var(--teal)}
+  .links .btn{padding:11px 20px;font-size:15px}
 
   /* Hero */
-  .hero{
-    padding: 96px 0 80px;
-    border-bottom: 1px solid var(--line);
-  }
-  .eyebrow{
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 12.5px;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 18px;
-  }
-  .hero .hero-title{
-    font-size: 44px;
-    max-width: 700px;
-  }
-  .hero .eyebrow{
-    font-size: 14.0px;
-  }
-  .hero p.lede{
-    margin-top: 22px;
-    font-size: 19px;
-    color: var(--ink-soft);
-    max-width: 560px;
-  }
-  .hero-actions{
-    margin-top: 34px;
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .btn{
-    display: inline-block;
-    padding: 13px 26px;
-    border-radius: 4px;
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-    border: 1px solid transparent;
-    transition: all .15s ease;
-  }
-  .btn-primary{
-    background: var(--ink);
-    color: #fff;
-  }
-  .btn-primary:hover{ background: var(--accent); }
-  .btn-ghost{
-    border-color: var(--line);
-    color: var(--ink);
-  }
-  .btn-ghost:hover{ border-color: var(--ink); }
+  .hero-media{position:relative;height:640px;overflow:hidden;background:#fff}
+  .hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .hero-card{position:relative;margin-top:-240px}
+  .hero-card .card{background:var(--cream);border-radius:var(--radius) var(--radius) 0 0;padding:56px 64px 44px;max-width:820px}
+  .hero h1{font-size:64px;line-height:1.03}
+  .hero h1 em{font-style:normal;color:var(--coral)}
+  .hero .lede{font-size:19px;line-height:1.55;color:#3A4556;margin-top:24px;max-width:640px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .credit{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.02em;color:var(--ink-mute);padding-left:64px;max-width:820px}
+  .credit a{text-decoration:underline;color:var(--ink-soft)}
 
-  /* Section shell */
-  section{
-    padding: 72px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .section-head{
-    margin-bottom: 44px;
-    max-width: 560px;
-  }
-  .section-head .eyebrow{ margin-bottom: 12px; }
-  .section-head h2{ font-size: 28px; }
-  .section-head p{
-    margin-top: 12px;
-    color: var(--ink-soft);
-    font-size: 16px;
-  }
+  /* Sections */
+  section{scroll-margin-top:80px}
+  .block{padding-top:104px;padding-bottom:104px}
+  .h2{font-size:46px;line-height:1.05}
+  .intro{font-size:17px;line-height:1.6;color:var(--ink-soft);margin-top:16px;max-width:620px}
 
-  /* About */
-  .about-grid{
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 56px;
-    align-items: start;
-  }
-  .about-grid p{ color: var(--ink-soft); font-size: 16.5px; }
-  .about-grid p + p{ margin-top: 16px; }
-  .stat-list{
-    display: grid;
-    gap: 22px;
-  }
-  .stat{
-    border-left: 2px solid var(--accent);
-    padding-left: 16px;
-  }
-  .stat b{
-    display: block;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-  }
-  .stat span{
-    color: var(--ink-soft);
-    font-size: 14.5px;
-  }
+  /* Two pillars */
+  .pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:88px;padding-bottom:104px}
+  .pillars{grid-template-rows:auto auto auto}
+  .pillar{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:44px;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:18px;align-content:start}
+  .pillar h2{font-size:36px;line-height:1.1}
+  .pillar p{color:var(--ink-soft);line-height:1.65}
+  .pillar .more{font-weight:500;margin-top:auto}
+  .pillar:hover .more{color:var(--teal)}
+
+  .js .pillar{opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js .pillar:first-child{transform:translateX(-64px)}
+  .js .pillar:last-child{transform:translateX(64px)}
+  .js .pillar.in{opacity:1;transform:none}
+  .js .pillar:last-child.in{transition-delay:.12s}
 
   /* Services */
-  .services-grid{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  .service{
-    background: var(--bg);
-    padding: 30px 28px;
-  }
-  .service h3{
-    font-size: 17px;
-    margin-bottom: 10px;
-  }
-  .service p{
-    color: var(--ink-soft);
-    font-size: 15px;
-    margin: 0;
-  }
-  .service .num{
-    font-family: 'Space Grotesk', sans-serif;
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    display: block;
-  }
+  .services{background:var(--navy);color:var(--cream)}
+  .services .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+  .services .grid > div:first-child{grid-column:span 4}
+  .services .list{grid-column:6 / span 7}
+  .service{border-top:1px solid rgba(251,250,247,0.2);padding:30px 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px}
+  .service .mono{color:var(--sand);padding-top:8px}
+  .service h3{font-size:27px}
+  .service p{color:#C9D1DB;line-height:1.6;margin-top:10px}
 
-  /* Engagement */
-  .engagement-grid{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-  .engagement-item{
-    border-top: 2px solid var(--accent);
-    padding-top: 16px;
-  }
-  .engagement-item h3{
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .engagement-item p{
-    color: var(--ink-soft);
-    font-size: 14.5px;
-    margin: 0;
-  }
+  /* Credentials */
+  .creds{background:var(--teal);color:#fff}
+  .creds .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-top:64px;padding-bottom:64px}
+  .creds b{display:block;font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:500;line-height:1.1}
+  .creds span{color:#E3F1F2;line-height:1.5}
+  .creds .tools{grid-column:1 / -1;border-top:1px solid rgba(255,255,255,0.3);padding-top:24px;color:#E3F1F2;font-size:17px;line-height:1.6}
 
-  /* Why */
-  .pillar-grid{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-  .pillar{
-    background: var(--accent-soft);
-    border-radius: 6px;
-    padding: 26px 24px;
-  }
-  .pillar h3{
-    font-size: 16px;
-    margin-bottom: 10px;
-  }
-  .pillar p{
-    color: var(--ink-soft);
-    font-size: 14.5px;
-    margin: 0;
-  }
+  /* Cases */
+  .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:48px}
+  .case-col{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:24px;margin-bottom:28px}
+  .case{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .case .mono{color:var(--ink-mute)}
+  .case h3{font-size:23px;line-height:1.25}
+  .case p{color:var(--ink-soft);line-height:1.6;font-size:15px}
+  .mode{border-top:2px solid var(--navy);padding:16px 4px 0}
+  .mode h3{font-size:19px;margin-bottom:6px}
+  .mode p{color:var(--ink-soft);font-size:15px;line-height:1.55}
+
+  /* AI stance */
+  .ai{position:relative;overflow:hidden}
+  .ai .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) saturate(0.8);transform:scale(1.15);opacity:0.75}
+  .ai .wrap{position:relative;padding-top:112px;padding-bottom:112px}
+  .ai .card{background:rgba(251,250,247,0.94);border-radius:var(--radius);padding:56px;max-width:900px;margin:0 auto}
+  .ai h2{font-size:44px}
+  .ai .pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-top:28px}
+  .ai .pts p{line-height:1.65;color:#3A4556}
+  .ai .pts b{color:var(--navy)}
 
   /* Team */
-  .team-grid{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-  .person{
-    padding: 28px;
-    background: var(--accent-soft);
-    border-radius: 6px;
-  }
-  .person h3{
-    font-size: 19px;
-  }
-  .person h3 a{
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color .15s ease;
-  }
-  .person h3 a:hover{
-    border-color: var(--accent);
-  }
-  .person .role{
-    color: var(--accent);
-    font-size: 14px;
-    font-weight: 500;
-    margin-top: 6px;
-  }
-  .person p{
-    color: var(--ink-soft);
-    font-size: 15px;
-    margin-top: 14px;
-  }
+  .team .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+  .team .grid > div:first-child{grid-column:span 4;display:flex;flex-direction:column;gap:18px}
+  .people{grid-column:6 / span 7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .person{display:flex;flex-direction:column;gap:12px}
+  .person img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#E9E4DA;filter:grayscale(90%)}
+  .person h3{font-size:22px}
+  .person p{color:var(--ink-soft);line-height:1.55;font-size:15px}
+  .person .plinks{display:flex;gap:20px;font-size:15px;font-weight:500}
+  .person .plinks a{border-bottom:1px solid var(--navy)}
+  .person .plinks a:hover{color:var(--teal);border-color:var(--teal)}
 
   /* Contact */
-  #contact{ border-bottom: none; }
-  .contact-grid{
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 56px;
-  }
-  .contact-info p{
-    color: var(--ink-soft);
-    font-size: 16px;
-  }
-  .contact-info p.free-call-note{
-    margin-top: 14px;
-    font-weight: 500;
-    color: var(--accent);
-    font-size: 14.5px;
-  }
-  form{
-    display: grid;
-    gap: 14px;
-  }
-  label{
-    font-size: 13.5px;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-  input, textarea{
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 15px;
-    color: var(--ink);
-    background: #fff;
-  }
-  input:focus, textarea:focus{
-    outline: none;
-    border-color: var(--accent);
-  }
-  textarea{ resize: vertical; min-height: 110px; }
-  form .btn{
-    justify-self: start;
-    border: none;
-    cursor: pointer;
-    margin-top: 4px;
-  }
-  .form-note{
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-top: 4px;
-  }
+  .contact{background:var(--coral-deep);color:#fff}
+  .contact .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+  .contact .grid > div:first-child{grid-column:span 5;display:flex;flex-direction:column;gap:22px}
+  .contact h2{font-size:52px;line-height:1.03}
+  .contact .big{font-size:18px;line-height:1.55}
+  .contact a.mail{font-size:18px;font-weight:500;border-bottom:1px solid rgba(255,255,255,0.6);align-self:flex-start}
+  form{grid-column:7 / span 6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  form label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500}
+  form .full{grid-column:1 / -1}
+  input,textarea{font:inherit;font-size:16px;border:0;border-radius:10px;padding:14px 16px;background:rgba(255,255,255,0.96);color:var(--navy);width:100%}
+  input:focus,textarea:focus{outline:3px solid var(--navy);outline-offset:0}
+  textarea{resize:vertical;min-height:120px}
+  form .btn{grid-column:1 / -1;border:0;padding:16px}
+  form .btn:disabled{opacity:.6;cursor:wait}
+  .status{grid-column:1 / -1;font-size:14px;min-height:1.4em}
+  .hp{position:absolute;left:-5000px}
 
-  footer{
-    padding: 32px 0 48px;
-  }
-  footer .wrap{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  footer p{
-    color: var(--ink-soft);
-    font-size: 13.5px;
-    margin: 0;
-  }
+  /* Footer */
+  footer{background:var(--navy);color:#C9D1DB}
+  footer .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-top:64px;padding-bottom:40px;font-size:15px}
+  footer .col{display:flex;flex-direction:column;gap:10px}
+  footer .mono{color:var(--cream)}
+  footer a:hover{color:var(--cream)}
+  footer .brand img{width:44px;height:44px}
+  footer .legal{grid-column:1 / -1;border-top:1px solid rgba(201,209,219,0.2);padding-top:24px;font-size:13px}
 
-  .person{
-    padding: 28px;
-    background: var(--accent-soft);
-    border-radius: 6px;
-    position: relative;
+  /* Responsive */
+  @media (max-width:1024px){
+    .hero h1{font-size:52px}
+    .services .grid > div:first-child,.services .list,.team .grid > div:first-child,.people,.contact .grid > div:first-child,form{grid-column:1 / -1}
+    .cases{grid-template-columns:1fr}
+    footer .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
-  .person-photo{
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    filter: grayscale(90%);
-    display: block;
-    margin: 18px auto 0;
+  @media (max-width:760px){
+    :root{--pad:20px}
+    .links a:not(.btn){display:none}
+    .hero-media{height:360px}
+    .hero-card{margin-top:-60px}
+    .hero-card .card{padding:32px 24px 28px}
+    .credit{padding-left:24px}
+    .hero h1{font-size:38px}
+    .h2,.ai h2,.contact h2{font-size:34px}
+    .pillars,.creds .grid,.ai .pts,.people,form{grid-template-columns:1fr}
+    .pillars{grid-template-rows:none}
+    .pillar{grid-row:auto;grid-template-rows:auto}
+    .pillar,.ai .card{padding:28px}
+    .block{padding-top:72px;padding-bottom:72px}
+    footer .grid{grid-template-columns:1fr}
   }
-  .icon-badge{
-    position: absolute;
-    bottom: 16px;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #fff;
-    border: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
-    color: var(--ink);
-  }
-  .icon-badge svg{ width: 14px; height: 14px; }
-  .badge-website{ right: 46px; }
-  .badge-linkedin{ right: 16px; }
-
-  @media (max-width: 760px){
-    .hero .hero-title{ font-size: 32px; }
-    .about-grid, .team-grid, .contact-grid{
-      grid-template-columns: 1fr;
-    }
-    .services-grid{ grid-template-columns: 1fr; }
-    .engagement-grid{ grid-template-columns: 1fr; gap: 28px; }
-    .pillar-grid{ grid-template-columns: 1fr; gap: 20px; }
-    nav a{ margin-left: 16px; }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .pillar{opacity:1;transform:none;transition:none}
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header>
-  <div class="wrap">
-    <div class="logo">Flowstate <span>Engineering</span></div>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#why">Why Us</a>
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#" class="brand" aria-label="Flowstate Engineering, home">
+      <img src="assets/logo.svg" alt="" width="42" height="42">
+      <span>Flowstate<small>Engineering</small></span>
+    </a>
+    <div class="links">
       <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
       <a href="#team">Team</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+      <a href="#contact" class="btn btn-dark">Book a free call</a>
+    </div>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <h1 class="eyebrow">Aerospace &amp; Computational Engineering Consulting</h1>
-    <h2 class="hero-title">Hands-on expertise, ready when you need it.</h2>
-    <p class="lede">We are two PhDs with a broad network and hands-on experience in aerospace and computational engineering. A responsive and resolute team, ready to move at the pace your problem demands.</p>
-    <p class="lede">Because in the age of AI, real expertise still matters most.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn btn-primary">Book a free call with us</a>
-      <a href="#services" class="btn btn-ghost">See what we do</a>
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-media">
+    <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-label="DNS animation of crossflow instability and transition to turbulence on a swept wing">
+      <source src="assets/hero-crossflow.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap hero-card">
+    <div class="card">
+      <h1>From first estimate<br>to <em>trusted simulation.</em></h1>
+      <p class="lede">CFD and aerothermodynamics consulting for aerospace and energy teams. We help you find out early which design concepts are worth a detailed analysis, and build simulations you can rely on.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-dark">Free 30-min call</a>
+        <a href="#services" class="btn btn-line">Our services</a>
+      </div>
     </div>
+  </div>
+  <div class="wrap">
+    <p class="credit">Visualization: DNS of swept-wing boundary-layer transition induced by a forward-facing step. Casacuberta, Groot, Hickel &amp; Kotsonis, <a href="https://doi.org/10.1017/jfm.2026.11854" target="_blank" rel="noopener">J. Fluid Mech. 1041, A19 (2026)</a>, CC BY 4.0</p>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap about-grid">
+<!-- Two pillars -->
+<section class="wrap pillars" aria-label="What we help with">
+  <a href="#approach" class="pillar">
+    <h2>Know which concepts deserve the detailed analysis.</h2>
+    <p>We check your early-stage estimates, simplified models and assumptions, so the concepts that move on to high-fidelity simulation are the ones worth the time.</p>
+    <span class="more">How it works →</span>
+  </a>
+  <a href="#services" class="pillar">
+    <h2>Simulations that answer the question you asked.</h2>
+    <p>Mesh, models, boundary conditions, verification and validation, from RANS to scale-resolving methods.</p>
+    <span class="more">What we offer →</span>
+  </a>
+</section>
+
+<!-- Services -->
+<section id="services" class="services">
+  <div class="wrap block grid">
     <div>
-      <div class="section-head" style="margin-bottom:0;">
-        <div class="eyebrow">About Flowstate</div>
-        <h2>Young, capable, and hands-on.</h2>
-      </div>
-      <p style="margin-top:22px;">Flowstate Engineering was founded by two aerospace engineers who went on to earn PhDs specializing in complementary corners of fluid mechanics. We've spent years running simulations, writing and optimizing scientific software, and communicating technical work to international audiences, reviewers, and colleagues.</p>
-      <p>We work directly, without layers of account managers. You talk to the people actually doing the work, and we move quickly.</p>
+      <h2 class="h2">Advisory first. Your team keeps the engineering.</h2>
+      <p style="color:#C9D1DB;margin-top:20px;line-height:1.6">We mainly advise on how to set up, run and trust simulations. When it helps, we carry out the analysis ourselves.</p>
     </div>
-    <div class="stat-list">
-      <div class="stat">
-        <b>Aerospace engineering background</b>
-        <span>Grounded in the fundamentals, not just the tooling</span>
-      </div>
-      <div class="stat">
-        <b>PhDs in computational fluid dynamics</b>
-        <span>Research-grade theoretical knowledge and simulation experience</span>
-      </div>
-      <div class="stat">
-        <b>Direct &amp; responsive</b>
-        <span>Small team, short turnaround, no middlemen</span>
+    <div class="list">
+      <div class="service"><span class="mono">01</span><div><h3>CFD advisory &amp; second opinions</h3><p>Simulation strategy, setup and mesh review, turbulence and transition modelling, verification and validation.</p></div></div>
+      <div class="service"><span class="mono">02</span><div><h3>Early-phase concept assessment</h3><p>Verifying conceptual-design (Phase 0/A) estimates and simplified models, rapid what-if studies, and the technical case for funding proposals.</p></div></div>
+      <div class="service"><span class="mono">03</span><div><h3>Simulation workflows &amp; HPC</h3><p>Automated pipelines, post-processing, parallel and GPU performance, AI-assisted workflows.</p></div></div>
+      <div class="service" style="border-bottom:1px solid rgba(251,250,247,0.2)"><span class="mono">04</span><div><h3>Mentoring engineering teams</h3><p>Coaching young engineers in simulation practice and in communicating results clearly.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Credentials -->
+<section class="creds" aria-label="Background">
+  <div class="wrap grid">
+    <div><b>6+</b><span>conceptual-design engineering teams guided</span></div>
+    <div><b>25+</b><span>MSc and BSc students supervised, plus young PhD researchers mentored</span></div>
+    <div><b>10+ yrs</b><span>of CFD research and teaching at TU Delft</span></div>
+    <p class="tools">We work across the full range of tools: from commercial packages such as ANSYS Fluent, to open-source software like OpenFOAM, which we recommend for most teams, to the high-order in-house solvers we use for DNS and LES, and the Python, MPI and GPU tooling around them.</p>
+  </div>
+</section>
+
+<!-- Approach -->
+<section id="approach" class="wrap block">
+  <h2 class="h2" style="max-width:760px">What working with us looks like</h2>
+  <p class="intro">Illustrative examples of the questions teams bring us, and how we answer them.</p>
+  <div class="cases">
+    <div class="case-col">
+      <article class="case">
+        <p class="mono">Drone manufacturer startup</p>
+        <h3>“Does our wing concept’s drag estimate hold up?”</h3>
+        <p>We go through your simplified models with you, discuss the assumptions behind them, and show how they can be improved before you need to move to expensive simulations.</p>
+      </article>
+      <div class="mode"><h3>Ad-hoc review</h3><p>A second pair of expert eyes on a design, a simulation or a proposal before it goes out the door.</p></div>
+    </div>
+    <div class="case-col">
+      <article class="case">
+        <p class="mono">Hydrogen-powered aircraft developer</p>
+        <h3>“We need more accurate heat-transfer estimates for our design.”</h3>
+        <p>We run the simulations, deliver the heat-transfer results, and hand over setup templates so your team can run its own parametric studies when needed.</p>
+      </article>
+      <div class="mode"><h3>Project-based</h3><p>A well-defined deliverable: we run the simulations for you, or turn your data into a model, and hand over results, documentation and tools your team can reuse.</p></div>
+    </div>
+    <div class="case-col">
+      <article class="case">
+        <p class="mono">eVTOL developer</p>
+        <h3>“We are building a CFD team, but have no senior aerodynamicist to guide it.”</h3>
+        <p>We join your weekly technical meeting, help set priorities, and supervise and review your engineers’ simulation work, so design decisions rest on results you can trust.</p>
+      </article>
+      <div class="mode"><h3>Fractional / embedded</h3><p>Part of your team for a few hours a week: a weekly meeting, a voice in technical decisions, and supervision of the work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI stance -->
+<section class="ai" aria-label="Our view on AI">
+  <img class="bg" src="assets/flow-texture.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="card">
+      <h2>Our view on AI: faster tools, same physics.</h2>
+      <div class="pts">
+        <p><b>We use AI where it saves time:</b> scripting, post-processing, literature, first drafts. Shorter engagements for you.</p>
+        <p><b>Every number is checked by an engineer.</b> A plausible answer is not a correct one, and in early design that difference is everything.</p>
+        <p><b>We help teams adopt it responsibly:</b> AI-assisted simulation workflows, with the checks that keep them honest.</p>
+        <p><b>Your data stays yours.</b> Nothing confidential goes into public AI tools without your consent.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="why">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Why Flowstate</div>
-      <h2>What you get that AI or big consulting firms can't provide.</h2>
+<!-- Team -->
+<section id="team" class="team">
+  <div class="wrap block grid">
+    <div>
+      <h2 class="h2" style="font-size:42px">Two engineers. No account managers.</h2>
+      <p class="muted" style="line-height:1.6">Aerospace engineers turned CFD researchers. The people on your call are the people doing the work.</p>
     </div>
-    <div class="pillar-grid">
-      <div class="pillar">
-        <h3>Real expertise, not generated text</h3>
-        <p>AI can answer fast. Knowing if that answer is right takes real experience, the experience we have.</p>
-      </div>
-      <div class="pillar">
-        <h3>A network, not just credentials</h3>
-        <p>Strong academic and industry connections. We bring the network together with the know-how.</p>
-      </div>
-      <div class="pillar">
-        <h3>A responsive professional on the other end</h3>
-        <!-- <p>A team with actual persons that listen, ask questions, and understand the nuance behind your problem.</p> -->
-        <p>Talk to people who respond fast and do the work, not a junior associate buried under account managers.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">What we do</div>
-      <h2>Consulting across the technical stack.</h2>
-      <p>From the physics to the code to the pitch, every step demands attention.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service">
-        <span class="num">01</span>
-        <h3>Aerospace &amp; technical consulting</h3>
-        <p>General aerospace engineering and CFD expertise, from design reviews and second opinions to problem-solving on technical content across a project's lifecycle.</p>
-      </div>
-      <div class="service">
-        <span class="num">02</span>
-        <h3>HPC, GPU &amp; software development</h3>
-        <p>High-performance and GPU-accelerated code, from prototyping and production to performance tuning, parallelization, and scientific software engineering.</p>
-      </div>
-      <div class="service">
-        <span class="num">03</span>
-        <h3>Scientific documentation &amp; grants</h3>
-        <p>Writing and reviewing grant proposals, technical reports, and scientific documentation that reads clearly and holds up under scrutiny.</p>
-      </div>
-      <div class="service">
-        <span class="num">04</span>
-        <h3>Presentation skills</h3>
-        <p>Coaching & support for technical presentations, from structuring the story to sharpening slides and communicating results with confidence.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="engagement">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">How we work</div>
-      <h2>Three ways to bring us in.</h2>
-    </div>
-    <div class="engagement-grid">
-      <div class="engagement-item">
-        <h3>Fractional / embedded</h3>
-        <p>A few hours a week inside your team, providing technical support without a full-time hire.</p>
-      </div>
-      <div class="engagement-item">
-        <h3>Ad-hoc review</h3>
-        <p>A second pair of expert eyes on a design, a codebase, or a proposal before it goes out the door.</p>
-      </div>
-      <div class="engagement-item">
-        <h3>Project-based</h3>
-        <p>For a narrowly defined problem, we scope it, solve it and hand it off.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="team">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Who we are</div>
-      <h2>The team.</h2>
-    </div>
-    <div class="team-grid">
+    <div class="people">
       <div class="person">
-        <h3><a href="https://jordicasacuberta.com/" target="_blank" rel="noopener noreferrer">Jordi Casacuberta, PhD</a></h3>
-        <p>Co-founder of Flowstate Engineering. Specializes in the mathematical and computational modeling of complex systems, laminar flow control and optimization methods for aerothermodynamic design. Co-inventor of a patented aerodynamical wing surface.</p>
-        <img src="https://jordicasacuberta.com/personal.jpg" alt="Jordi Casacuberta" class="person-photo">
-        <a href="https://jordicasacuberta.com/" target="_blank" rel="noopener noreferrer" class="icon-badge badge-website" aria-label="Personal website">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/jordi-casacuberta-phd-28000744/" target="_blank" rel="noopener noreferrer" class="icon-badge badge-linkedin" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
-          </svg>
-        </a>
+        <img src="https://jordicasacuberta.com/personal.jpg" alt="Portrait of Jordi Casacuberta" loading="lazy">
+        <h3>Jordi Casacuberta, PhD</h3>
+        <p>Co-founder. Mathematical and computational modelling of complex flows, laminar flow control and optimization for aerothermodynamic design. Co-inventor of a patented aerodynamic wing surface.</p>
+        <div class="plinks">
+          <a href="https://www.linkedin.com/in/jordi-casacuberta-phd-28000744/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://jordicasacuberta.com/" target="_blank" rel="noopener">Personal site ↗</a>
+        </div>
       </div>
       <div class="person">
-        <h3><a href="https://lluislaguarda.com/" target="_blank" rel="noopener noreferrer">Luis Laguarda, PhD</a></h3>
-        <p>Co-founder of Flowstate Engineering. Specializes in scientific programming (HPC, GPU-offloading, I/O optimization) and high-speed aerodynamics, with a focus on turbulence physics, modeling and control via deep reinforcement learning.</p>
-        <img src="https://lluislaguarda.com/profile.jpg" alt="Luis Laguarda" class="person-photo">
-        <a href="https://lluislaguarda.com" target="_blank" rel="noopener noreferrer" class="icon-badge badge-website" aria-label="Personal website">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/luis-laguarda-phd-5429a494/" target="_blank" rel="noopener noreferrer" class="icon-badge badge-linkedin" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
-          </svg>
-        </a>
+        <img src="https://lluislaguarda.com/profile.jpg" alt="Portrait of Luis Laguarda" loading="lazy">
+        <h3>Luis Laguarda, PhD</h3>
+        <p>Co-founder. High-speed aerodynamics, wall turbulence, shock-induced separation and AI-driven flow control. Numerical methods and GPU-accelerated HPC. Recipient of multiple Tier-0 compute grants.</p>
+        <div class="plinks">
+          <a href="https://www.linkedin.com/in/luis-laguarda-phd-5429a494/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://lluislaguarda.com/" target="_blank" rel="noopener">Personal site ↗</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap contact-grid">
-    <div class="contact-info">
-      <div class="eyebrow">Get in touch</div>
-      <h2>Let's talk about your project.</h2>
-      <p style="margin-top:16px;">Reach out and we'll have you on a video call within the same day. The first call is free.</p>
-      <!-- <p style="margin-top:16px;">Tell us what you're working on and what kind of help you need.</p>
-      <p class="free-call-note">Reach out and we'll have you on a video call within the hour. First 30 minutes are on us — no chit-chat, straight to the point.</p> -->
+<!-- Contact -->
+<section id="contact" class="contact">
+  <div class="wrap block grid">
+    <div>
+      <h2>Tell us about your flow problem.</h2>
+      <p class="big">We reply the same day, and the first call is free.</p>
+      <a class="mail" href="mailto:contact@flowstate-engineering.com">contact@flowstate-engineering.com</a>
+      <p>Rotterdam, the Netherlands</p>
     </div>
-   <div>
-   <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="ba167f68-c871-4ea5-adcc-e5f8b40c8711">
       <input type="hidden" name="subject" value="New message to Flowstate Engineering">
-      <div>
-         <label for="name">Name</label>
-         <input type="text" id="name" name="name" required>
-      </div>
-      <div>
-         <label for="email">Email</label>
-         <input type="email" id="email" name="email" required>
-      </div>
-      <div>
-         <label for="message">Message</label>
-         <textarea id="message" name="message" required></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary" id="contact-submit">Send message</button>
-      <p class="form-note" id="contact-status">&nbsp;</p>
-   </form>
-   </div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label class="full">Company or team<input type="text" name="company" autocomplete="organization"></label>
+      <label class="full">What are you working on?<textarea name="message" rows="4" required></textarea></label>
+      <button type="submit" class="btn btn-dark" id="contact-submit">Send message</button>
+      <p class="status" id="contact-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
+</main>
+
 <footer>
-  <div class="wrap">
-    <p>© <span id="year"></span> Flowstate Engineering</p>
-    <p>Aerospace &amp; Computational Engineering Consulting</p>
+  <div class="wrap grid">
+    <div class="col">
+      <a href="#" class="brand" aria-label="Flowstate Engineering, home"><img src="assets/logo-light.svg" alt="" width="44" height="44"><span style="color:var(--cream)">Flowstate<small style="color:#C9D1DB">Engineering</small></span></a>
+      <span>CFD &amp; aerothermodynamics consulting</span>
+    </div>
+    <div class="col">
+      <span class="mono">Services</span>
+      <a href="#services">CFD advisory</a>
+      <a href="#services">Early-phase assessment</a>
+      <a href="#services">Workflows &amp; HPC</a>
+      <a href="#services">Mentoring</a>
+    </div>
+    <div class="col">
+      <span class="mono">Company</span>
+      <a href="#approach">Approach</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="col">
+      <span class="mono">Contact</span>
+      <a href="mailto:contact@flowstate-engineering.com">contact@flowstate-engineering.com</a>
+      <span>Rotterdam, the Netherlands</span>
+      <!-- <span>KvK [NUMBER]</span> -->
+    </div>
+    <p class="legal">© <span id="year">2026</span> Flowstate Engineering</p>
   </div>
 </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Respect reduced-motion: show the still frame instead of playing the video.
+  (function(){
+    var v = document.getElementById('hero-video');
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.removeAttribute('autoplay'); v.pause();
+    }
+  })();
+
+  // Slide the two cards in from the sides when they scroll into view.
+  (function(){
+    var cards = document.querySelectorAll('.pillar');
+    if (!('IntersectionObserver' in window)) { cards.forEach(function(c){ c.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    cards.forEach(function(c){ io.observe(c); });
+  })();
+
+  // Contact form via Web3Forms, without leaving the page.
+  (function(){
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('contact-status');
+    var btn = document.getElementById('contact-submit');
+    var fail = "Something went wrong. Please try again, or email us at contact@flowstate-engineering.com.";
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      btn.disabled = true; status.textContent = 'Sending…';
+      fetch(form.action, { method:'POST', headers:{ 'Accept':'application/json' }, body:new FormData(form) })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          btn.disabled = false;
+          if (d.success) { form.reset(); status.textContent = 'Thank you. Your message has been sent, and we will reply the same day.'; }
+          else { status.textContent = fail; }
+        })
+        .catch(function(){ btn.disabled = false; status.textContent = fail; });
+    });
+  })();
 </script>
-
-<script>
-  const contactForm = document.getElementById('contact-form');
-  const statusEl = document.getElementById('contact-status');
-  const submitBtn = document.getElementById('contact-submit');
-
-  contactForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    statusEl.style.color = '';
-    statusEl.textContent = 'Sending…';
-
-    fetch(contactForm.action, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(contactForm)
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        submitBtn.disabled = false;
-        if (data.success) {
-          contactForm.reset();
-          statusEl.style.color = 'var(--accent)';
-          statusEl.textContent = 'Your message has been sent. Thank you for contacting us.';
-        } else {
-          statusEl.style.color = '';
-          statusEl.textContent = "Something went wrong. Please try again, or email us directly at contact@flowstate-engineering.com.";
-        }
-      })
-      .catch(() => {
-        submitBtn.disabled = false;
-        statusEl.style.color = '';
-        statusEl.textContent = "Something went wrong. Please try again, or email us directly at contact@flowstate-engineering.com.";
-      });
-  });
-</script>
-
 </body>
 </html>
