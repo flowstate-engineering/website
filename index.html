@@ -132,6 +132,11 @@
   .creds span{color:#E3F1F2;line-height:1.5}
   .creds .tools{grid-column:1 / -1;border-top:1px solid rgba(255,255,255,0.3);padding-top:24px;color:#E3F1F2;font-size:17px;line-height:1.6}
 
+  .js .stat{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .js .stat.in{opacity:1;transform:none}
+  .js .stat:nth-child(2){transition-delay:.12s}
+  .js .stat:nth-child(3){transition-delay:.24s}
+
   /* Cases */
   .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:48px}
   .case-col{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:24px;margin-bottom:28px}
@@ -158,7 +163,7 @@
   .team .grid > div:first-child{grid-column:span 4;display:flex;flex-direction:column;gap:18px}
   .people{grid-column:6 / span 7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .person{display:flex;flex-direction:column;gap:12px}
-  .person img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#E9E4DA;filter:grayscale(90%)}
+  .person img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#E9E4DA;}
   .person h3{font-size:22px}
   .person p{color:var(--ink-soft);line-height:1.55;font-size:15px}
   .person .plinks{display:flex;gap:20px;font-size:15px;font-weight:500}
@@ -217,7 +222,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .js .pillar{opacity:1;transform:none;transition:none}
+    .js .pillar,.js .stat{opacity:1;transform:none;transition:none}
   }
 </style>
 </head>
@@ -277,6 +282,16 @@
   </a>
 </section>
 
+<!-- Credentials -->
+<section class="creds" aria-label="Background">
+  <div class="wrap grid">
+    <div class="stat"><b data-to="6" data-suffix="+">6+</b><span>conceptual-design engineering teams guided</span></div>
+    <div class="stat"><b data-to="25" data-suffix="+">25+</b><span>MSc and BSc students supervised, plus young PhD researchers mentored</span></div>
+    <div class="stat"><b data-to="10" data-suffix="+ yrs">10+ yrs</b><span>of CFD research and teaching at TU Delft</span></div>
+    <p class="tools">We work across the full range of tools: from commercial packages such as ANSYS Fluent, to open-source software like OpenFOAM, which we recommend for most teams, to the high-order in-house solvers we use for DNS and LES, and the Python, MPI and GPU tooling around them.</p>
+  </div>
+</section>
+
 <!-- Services -->
 <section id="services" class="services">
   <div class="wrap block grid">
@@ -290,16 +305,6 @@
       <div class="service"><span class="mono">03</span><div><h3>Simulation workflows &amp; HPC</h3><p>Automated pipelines, post-processing, parallel and GPU performance, AI-assisted workflows.</p></div></div>
       <div class="service" style="border-bottom:1px solid rgba(251,250,247,0.2)"><span class="mono">04</span><div><h3>Mentoring engineering teams</h3><p>Coaching young engineers in simulation practice and in communicating results clearly.</p></div></div>
     </div>
-  </div>
-</section>
-
-<!-- Credentials -->
-<section class="creds" aria-label="Background">
-  <div class="wrap grid">
-    <div><b>6+</b><span>conceptual-design engineering teams guided</span></div>
-    <div><b>25+</b><span>MSc and BSc students supervised, plus young PhD researchers mentored</span></div>
-    <div><b>10+ yrs</b><span>of CFD research and teaching at TU Delft</span></div>
-    <p class="tools">We work across the full range of tools: from commercial packages such as ANSYS Fluent, to open-source software like OpenFOAM, which we recommend for most teams, to the high-order in-house solvers we use for DNS and LES, and the Python, MPI and GPU tooling around them.</p>
   </div>
 </section>
 
@@ -355,7 +360,7 @@
 <section id="team" class="team">
   <div class="wrap block grid">
     <div>
-      <h2 class="h2" style="font-size:42px">Two engineers. No account managers.</h2>
+      <h2 class="h2" style="font-size:42px">Two engineers.<br>No account managers.</h2>
       <p class="muted" style="line-height:1.6">Aerospace engineers turned CFD researchers. The people on your call are the people doing the work.</p>
     </div>
     <div class="people">
@@ -454,6 +459,32 @@
       entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.25 });
     cards.forEach(function(c){ io.observe(c); });
+  })();
+
+  // Stats rise in and count up once when they come into view.
+  (function(){
+    var stats = document.querySelectorAll('.stat');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function count(b){
+      var to = +b.dataset.to, suf = b.dataset.suffix, t0 = null, dur = 1200;
+      function step(t){
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        b.textContent = Math.round(to * e) + suf;
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if (!('IntersectionObserver' in window)) { stats.forEach(function(s){ s.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        if (!still) count(e.target.querySelector('b'));
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.4 });
+    stats.forEach(function(s){ io.observe(s); });
   })();
 
   // Contact form via Web3Forms, without leaving the page.
